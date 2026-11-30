@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Spin for an English speaking prompt, record a response, and track your IELTS-style practice progress.">
+<meta name="description" content="Choose an English speaking prompt, record a response, and track your IELTS-style practice progress.">
 <meta property="og:title" content="SpeakSpark — English speaking practice">
 <meta property="og:description" content="A fresh speaking prompt, a timer, and feedback on every practice session.">
 <meta property="og:type" content="website">
@@ -31,7 +31,7 @@
 <header class="top"><div class="shell nav">
 <a class="brand" href="#home"><span class="brand-icon"><svg><use href="#i-star"/></svg></span>Speak<span>Spark</span></a>
 <nav aria-label="Main navigation"><a class="active" href="#home" aria-current="location">Home</a><a href="#practice">Practice</a><a href="#progress">Progress</a><a href="#targets">Targets</a><a href="#history">History</a></nav>
-<div class="nav-tools"><span class="streak"><svg><use href="#i-flame"/></svg><span id="nav-streak">0</span> day streak</span><button id="theme" class="icon-button" type="button" aria-label="Toggle color theme"><svg><use href="#i-sun"/></svg></button></div>
+<div class="nav-tools"><span class="streak"><svg><use href="#i-flame"/></svg><span id="nav-streak">0</span> day streak</span><button id="sound" class="icon-button" type="button" aria-label="Mute timer sounds" aria-pressed="false"><svg><use href="#i-sound"/></svg></button><button id="theme" class="icon-button" type="button" aria-label="Toggle color theme"><svg><use href="#i-sun"/></svg></button></div>
 </div></header>
 <main id="main">
 <section class="hero" id="home" aria-labelledby="hero-title">
@@ -40,32 +40,15 @@
 <p class="eyebrow"><svg aria-hidden="true"><use href="#i-star"/></svg> English speaking practice</p>
 <h1 id="hero-title">Find the words.<br><em>Say them out loud.</em></h1>
 <p class="intro">Get a fresh topic, record a short response, and find out what to improve next.</p>
-<div class="actions"><button class="button primary" id="hero-spin" type="button">Start a session <span aria-hidden="true">↗</span></button><a class="button text-link" href="#how">How it works <span aria-hidden="true">↓</span></a></div>
+<div class="actions"><button class="button primary" id="hero-start" type="button">Start a session <span aria-hidden="true">↗</span></button><a class="button text-link" href="#how">How it works <span aria-hidden="true">↓</span></a></div>
 <div class="hero-meta"><span><i></i>63 speaking topics</span><span><i></i>Voice or video</span><span><i></i>IELTS-style feedback</span></div>
-</div>
-<div class="wheel-panel">
-<div class="wheel-top"><span><i></i> TOPIC GENERATOR</span><button id="sound" class="icon-button" type="button" aria-label="Mute gear and timer sounds" aria-pressed="false"><svg><use href="#i-sound"/></svg></button></div>
-<div class="wheel-stage">
-<span class="orbit orbit-outer"></span><span class="orbit orbit-inner"></span><span class="orbit-dot"></span><span class="spark spark-one" aria-hidden="true">✦</span><span class="spark spark-two" aria-hidden="true">+</span><span class="spark spark-three" aria-hidden="true">✧</span>
-<button class="gear-button" id="gear" aria-label="Spin the topic gear">
-<svg class="gear" id="gear-svg" viewBox="0 0 300 300" aria-hidden="true">
-<defs><linearGradient id="gear-fill" x2="1" y2="1"><stop stop-color="#ffe1a9"/><stop offset=".46" stop-color="#ff8e50"/><stop offset="1" stop-color="#d7471b"/></linearGradient><radialGradient id="hub-fill"><stop stop-color="#36241e"/><stop offset="1" stop-color="#1b1411"/></radialGradient></defs>
-<path id="gear-shadow" fill="#6c2a1b" stroke="#aa4629" stroke-width="2" transform="translate(0 8)"/><path id="gear-teeth" fill="url(#gear-fill)" stroke="#ffe0b0" stroke-width="1.5"/>
-<circle cx="150" cy="150" r="105" fill="none" stroke="#fff1d6" stroke-opacity=".36" stroke-width="2"/>
-<circle cx="150" cy="150" r="91" fill="#c24c25" stroke="#ffc98f" stroke-width="2"/>
-<circle cx="150" cy="150" r="77" fill="url(#hub-fill)" stroke="#ff8e50" stroke-width="2"/>
-<circle cx="150" cy="150" r="63" fill="none" stroke="#a86141" stroke-dasharray="2 6"/>
-<path d="M121 150h8m6-15v30m10-42v54m10-44v34m10-43v52m10-34v16m6-8h8" stroke="#ffe8c6" stroke-width="4" stroke-linecap="round"/>
-</svg></button>
-</div>
-<div class="wheel-bottom"><p id="gear-hint">Drag the gear to get your topic</p><button id="spin" type="button" class="button gear-spin"><svg><use href="#i-spin"/></svg> <span>Spin gear</span></button></div>
 </div>
 </div>
 </section>
 <section class="shell how" id="how" aria-labelledby="how-title">
 <h2 id="how-title">How it works</h2>
 <div class="steps">
-<article class="step"><span class="step-icon purple"><svg><use href="#i-spin"/></svg></span><div><h3>Spin for a topic</h3><p>Get a prompt, guiding questions, and useful vocabulary.</p></div></article>
+<article class="step"><span class="step-icon purple"><svg><use href="#i-spin"/></svg></span><div><h3>Choose a topic</h3><p>Get a prompt, guiding questions, and useful vocabulary.</p></div></article>
 <article class="step"><span class="step-icon green"><svg><use href="#i-mic"/></svg></span><div><h3>Record your response</h3><p>Prepare your ideas, then practice with voice or video.</p></div></article>
 <article class="step"><span class="step-icon amber"><svg><use href="#i-chart"/></svg></span><div><h3>Review your feedback</h3><p>See your estimated scores and what to work on next.</p></div></article>
 </div>
@@ -76,8 +59,8 @@
 <article class="panel topic-panel" id="topic-panel">
 <div class="panel-heading"><h3>Speaking prompt</h3></div>
 <div class="filters"><label>Level<select id="level-filter"><option value="">All levels</option></select></label><label>Category<select id="category-filter"><option value="">All categories</option></select></label></div>
-<div id="topic" aria-live="polite"><h3>Your topic</h3><p>Spin the gear to get a speaking prompt.</p></div>
-<div class="actions topic-actions"><button class="button secondary" id="spin-again"><svg><use href="#i-spin"/></svg><span>Pick a topic</span></button><a class="button primary" id="continue-session" href="#session-panel" hidden>Set up recording <span aria-hidden="true">↓</span></a></div>
+<div id="topic" aria-live="polite"><h3>Your topic</h3><p>Pick a topic to get a speaking prompt.</p></div>
+<div class="actions topic-actions"><button class="button secondary" id="pick-topic"><svg><use href="#i-spin"/></svg><span>Pick a topic</span></button><a class="button primary" id="continue-session" href="#session-panel" hidden>Set up recording <span aria-hidden="true">↓</span></a></div>
 </article>
 <article class="panel session-panel" id="session-panel" tabindex="-1">
 <div class="panel-heading"><h3>Practice session</h3></div>

@@ -254,6 +254,174 @@
     }
   };
 
+  const sampleResponses = {
+    'Daily Life': [
+      'I like to start my day slowly. I drink a glass of water and make a simple breakfast. While I eat, I pick one thing I want to finish that day. This routine helps me feel ready before I leave home.',
+      'My favorite meal is vegetable soup. I remember eating it with my family on rainy evenings. We put carrots and potatoes in a big pot and eat the soup with warm bread. It is simple, but it always makes me feel at home.',
+      'I like to relax in a small park. I sit under a tree and listen to the birds for a few minutes. Being outside helps me stop thinking about my phone or my work. I usually go home feeling calmer.',
+      'I used to check my phone before bed. It was hard to stop because my phone was also my alarm. I bought a small alarm clock and began charging the phone outside my room. After a week, the new routine felt easier.',
+      'I make time for my friends on weekends. When we are busy, we meet for a short walk instead of planning a long outing. We often choose the next day to meet before we go home. That small plan helps us stay in touch.',
+      'A slower day can help me make better choices. When I pack my schedule, I rush through simple decisions. For example, I buy food I already have because I forget to check the kitchen. Leaving a little free time helps me notice these details.',
+      'Convenient services can save time. Still, I want to know how to do some tasks myself. If I always order dinner, I may never learn to cook an easy meal. I can use delivery when I am busy and cook on quieter days.'
+    ],
+    Education: [
+      'I enjoyed science at school. Our teacher let us do small experiments during class. Once, we grew beans in cups and compared how they grew in light and in shade. Seeing the results helped me remember the lesson.',
+      'I remember my English teacher. She gave me time to finish my answers. If I got stuck, she asked a simpler question and let me try again. Her patience helped me speak more often in class.',
+      'I want to learn to swim. I would start with a beginner class at my local pool. In my first lesson, I would practice breathing and floating with an instructor. Once I feel safe in the water, I can learn to swim farther.',
+      'Online lessons help me learn at my own pace. I once watched a video to learn how to make a chart. I paused after each step and tried it on my own computer. For harder tasks, I would also like someone to answer my questions.',
+      'Group work is easier when everyone has a clear job. In one class project, I found information and my friend made the slides. Before we presented, we read the whole project together. That helped us find gaps and share the work fairly.',
+      'Schools can give feedback on creative work. A teacher could ask students to explain their choices and show how their ideas changed. Two students could then receive good marks for very different projects. Clear rules should still leave room for new ideas.',
+      'People often need new skills after graduation. A company could pay for training that helps staff do their jobs better. Public courses could also help people who are looking for work. Both options make it easier to learn without taking on a large cost.'
+    ],
+    Technology: [
+      'I use a map app every day. It shows me where the bus stops are and how long a walk will take. Last week, it helped me find a library in a new part of town. I like it because the directions are easy to follow.',
+      'I was excited to get my first phone. I could finally call my parents when I got home from school. I also used it to send short messages to friends. The phone was simple, but it made it easier to stay in touch.',
+      'I think the washing machine is a useful invention. Washing a large pile of clothes by hand takes time and effort. With a machine, I can do another task while the clothes are being washed. It makes a regular household chore easier.',
+      'Without the internet, I would miss maps first. I often check a route before I leave home. I could still ask someone for directions or use a paper map. I would just need to plan a little earlier than usual.',
+      'Group chats are useful for making plans. My friends can agree on a place without calling everyone. However, a short reply can sound rude when we cannot hear the person’s voice. If a message feels unclear, I would ask what they meant.',
+      'People should have a say in how companies use their data. An app could explain what it collects before asking for permission. For example, a weather app may need a city name and can let the user type it. A clear choice makes it easier to protect privacy.',
+      'Machines can handle simple repeated tasks. For example, a shop can use a system to count stock. When a customer has an unusual problem, a person should be able to review it. People can listen to details that the system may miss.'
+    ],
+    Travel: [
+      'I would like to visit Kyoto. On my first day, I would walk around an old part of the city and visit a temple. I would also try a meal from a small local restaurant. I want time to look around without rushing between places.',
+      'I remember a train trip through the hills. We expected to sleep, but we stayed awake to watch the view from the window. We saw farms, rivers, and small stations along the way. The journey became my favorite part of the trip.',
+      'I would take a visitor to the main market in my city. We could walk past the food stalls and try a snack I grew up eating. I would tell them which stalls local people like. It is a lively place to begin a visit.',
+      'I plan travel and a place to stay first. Then I set aside money for meals and one activity I really want to do. For example, I might take a bus so I can afford a museum ticket. A clear budget helps me enjoy the trip.',
+      'I like traveling with friends on my first visit to a place. We can share the cost and help each other if something goes wrong. Traveling alone gives me more freedom to change plans. I would choose based on how familiar the place feels.',
+      'Tourists can bring customers to shops and restaurants. But too many short stays can make housing harder to find for residents. A city could limit tourist rentals in crowded areas. It could also encourage visitors to explore places with more room.',
+      'Public transport helps more people visit a place. A family without a car can visit a museum if there is a safe bus route nearby. The service also needs to be affordable and easy to use. A bus that runs only once a day offers little choice.'
+    ],
+    Society: [
+      'I live in a friendly neighborhood. On Sundays, some neighbors meet near the shops and talk about their week. They also help each other carry bags or find lost pets. These small things help me feel that I belong.',
+      'I once helped a neighbor carry groceries. She was holding several bags, so I asked if she wanted a hand. She gave me two bags and showed me where to put them. Asking first helped me offer the kind of help she needed.',
+      'I like spending time at the public library. Students do their work there, and parents bring young children to read. I go there when I want a quiet place to think. It is useful because people can visit without buying anything.',
+      'Volunteers can help a community in practical ways. For example, they can read with children at a library or deliver food to older people. I would ask a local group what work is needed before joining. That helps me use my time well.',
+      'A big city gives people many chances to meet. But long trips to work can make it hard to see friends regularly. I would look for a class or activity near my home. Meeting the same people each week can make a large city feel smaller.',
+      'A public space should be easy for many people to use. Stairs alone can stop someone with a wheelchair or a stroller from entering. The same place could have a ramp, clear signs, and seats for rest. Asking visitors about problems can guide the design.',
+      'People who live in an area should help shape its rules. A city could offer short surveys and meetings at different times. A parent who cannot attend an evening meeting could still reply online. Officials should then explain how those views affected the decision.'
+    ],
+    Environment: [
+      'I like the park near my home. I notice the shade first because there are many large trees. In the morning, I see people walking and hear birds above the path. It is a pleasant place to spend time outside.',
+      'I try to make less waste at home. I bring the same bag to the shop and keep jars for storing food. I also check what I have before I buy more. These small habits are easy to repeat each week.',
+      'Very hot weather changes my daily plans. I take my walk early in the morning when it is cooler. I also carry water if I have to go out later. On the hottest days, I do my exercise inside instead.',
+      'I can walk to shops near my home. For a longer trip, I take the bus if it runs often. Some places are hard to reach because the footpaths are narrow or the buses stop early. Better routes would make it easier to leave the car at home.',
+      'I would start by using less electricity for cooling. I close the curtains when the sun is strongest and open windows when it gets cooler. I would also check my monthly electricity use. That would show whether the changes are making a difference.',
+      'New buildings can take space away from wild animals. Builders could keep trees and leave a green route between larger areas of land. Animals could then move without crossing a busy road. The plan should be checked before construction starts.',
+      'People should share the cost of preparing for floods and heat. A town can use public money for drains and shaded bus stops that everyone needs. Businesses can also protect their own buildings. Families with fewer resources may need extra help.'
+    ],
+    Work: [
+      'I would like to work as a teacher. I enjoy explaining things in a simple way and seeing people understand them. For example, I helped a younger student learn to read a map. I would like a job where I can do more of that.',
+      'I worked in a team to plan a school event. My job was to make a list of items we needed. When someone forgot the signs, I helped them finish before the event began. We worked well because we checked in with each other.',
+      'Checking small details is useful at work. A wrong date in an email can send people to a meeting on the wrong day. I read important messages once more before sending them. This simple step can prevent confusion.',
+      'Helpful feedback gives me a clear step to try. Once, a coworker showed me how to put the main point at the top of an email. I used that idea in my next message and got a faster reply. A real example made the advice easier to follow.',
+      'When I work from home, I plan a clear start time. I put my phone away and do my hardest task first. I also take a short break away from my desk. Those habits help me keep work and home time separate.',
+      'Results can show whether some work is going well. A shop can count how many orders it sends on time. Other work, such as helping a new colleague, is harder to count. A fair review should include numbers and examples of work.',
+      'A fair interview gives every candidate a similar chance. Employers can ask the same main questions and explain what a good answer shows. They can also give a short task related to the job. This gives them more evidence to compare candidates.'
+    ],
+    Culture: [
+      'I enjoy celebrating Diwali with my family. We clean our home, light small lamps, and share sweets. My favorite part is visiting relatives I have not seen for a while. The celebration gives us time to be together.',
+      'One song reminds me of a family road trip. We played it when the sun was going down and everyone sang along. Now I think of that evening when I hear the song. It brings back a happy memory of being together.',
+      'My favorite local dish is masala dosa. It has a crisp outside and a warm potato filling. I like eating it with my family when we go out for breakfast. Each person can choose a different sauce to try with it.',
+      'I would retell the story of the thirsty crow. The crow drops stones into a pot until the water rises high enough to drink. A child can remember the simple actions in the story. It shows how a small idea can solve a problem.',
+      'I learned about another culture by sharing a meal. My host explained why their family served certain dishes at a celebration. I had seen photos before, but the story helped me understand how the meal brought people together. I went home with new questions to explore.',
+      'Schools and families can both support local languages. A school could invite older speakers to tell stories in class. Families could use the language in everyday conversations at home. Children need chances to hear it and use it with real people.',
+      'Selling tickets to a celebration can help pay for it. But organizers may feel pressure to change it so visitors enjoy it more. Local people should decide which parts they want to share. They should also have a say in how the money is used.'
+    ],
+    'Abstract Ideas': [
+      'A good friend listens when I have a problem. They also tell me the truth in a kind way. For example, a friend might help me see why I was upset after an argument. I value someone who takes time to understand me.',
+      'I am glad I joined an English class. I was nervous about speaking, but I wanted to practice with other people. I chose a small class where each person had time to talk. After a few weeks, answering questions felt easier.',
+      'To me, success means getting better at something I care about. I feel successful when I can do a task that used to be hard. For example, I can now speak for a minute without stopping. That progress matters because I worked for it.',
+      'Competition can give me a reason to practice. In a friendly race, I can try to beat my own time. If someone only hears that they came last, they may stop trying. A good competition gives each person a way to see improvement.',
+      'I change my mind when I see a clear example. I once thought taking the bus would make me late. A friend showed me a route that avoided busy roads, so I tried it. After a few trips, I had enough information to make a better choice.',
+      'People can disagree about what is fair. One person may want everyone to follow the same rule. Another may think some people need extra help to get the same chance. We can compare those choices openly, even when there is no simple answer.',
+      'People should usually be free to make their own choices. In a shared space, those choices can affect others. For example, loud music late at night can stop neighbors from sleeping. A quiet-hours rule is one way to protect everyone’s use of their home.'
+    ]
+  };
+
+  const sampleDetails = {
+    'Daily Life': [
+      'For example, yesterday I had an early class. I packed my bag after breakfast and checked that I had my keys. I felt less rushed because I knew what to do next.',
+      'My favorite part is adding a little black pepper at the end. I also like that we can make enough for the next day. Sometimes I take a bowl to a neighbor.',
+      'I usually go in the late afternoon when the path is quiet. If I have had a busy day, I walk once around the park before I sit down. I leave my phone in my bag.',
+      'On the first night, I kept reaching for the phone without thinking. I put a book by my bed so I had something else to do. Now I read a few pages before turning off the light.',
+      'Last month, one friend had only half an hour free. We bought tea and walked around the block. We still had time to talk about work and make a plan for the next weekend.',
+      'On Sunday, I leave an hour with nothing planned. I use it to check what I need for the week. Sometimes I decide to cook with what I already have and move my shopping to another day.',
+      'I learned this when I ran out of ready-made food one evening. I cooked rice and eggs with vegetables from the fridge. After that, I started keeping a few simple ingredients at home.'
+    ],
+    Education: [
+      'My group put one cup near a window and another inside a cupboard. We drew a picture of the plants each day. When the plants looked different, we tried to explain why.',
+      'I remember reading a story aloud one day. I stopped at a long word, but she let me try it in smaller parts. The next time we read aloud, I was happy to go first.',
+      'I would take a friend with me for the first class. We could practice in the shallow end and repeat each step until it felt easy. My first goal would be to float for ten seconds.',
+      'I had to make a chart for a class project. The first chart I made was hard to read, so I watched the part about labels again. After I fixed the labels, my classmates could understand it.',
+      'When we checked the slides, we noticed that one important number had no source. I found the article again, and my friend added the source to the slide. It was easier to fix the problem together.',
+      'For example, one student might make a poster while another records a short story. Both could explain how they used color or sound to express an idea. The teacher can ask the same questions about their choices.',
+      'For example, a worker who wants to change jobs could take an evening course. A grant could help pay for the course and travel. Offering classes at different times would help people who already work.'
+    ],
+    Technology: [
+      'Before I left home, I checked two routes. The first route was shorter, but it included a busy road. I chose the quieter route and found a bakery on the way. I also saved the library so I could find it again.',
+      'At first, I used the phone mostly for calls. Then my friends showed me how to send a photo. I sent my family a picture from a school trip so they could see where I was.',
+      'On weekends, I can wash a load while I prepare lunch. I still sort the clothes and read the labels before I start. The machine does the heavy work, and I can use that time for something else.',
+      'I would write down the address before leaving home. If I got lost, I would look for a shop and ask someone nearby. These steps would take extra time, but I could still get to where I wanted to go.',
+      'Once, a friend sent a one-word answer about dinner. I thought they were upset, but they were just on a bus. A quick call cleared things up, and we kept our original plan.',
+      'People should also be able to change their minds later. A settings page could show which permissions are on and let people turn them off. I would like the app to explain which features still work after a change.',
+      'Imagine a customer is charged twice for one order. A system could flag the payment, but a worker could check the receipt and explain what happens next. This would give the customer someone to ask for help.'
+    ],
+    Travel: [
+      'I would take a map and pick only two places to see that day. If I found a quiet street or a garden, I would stop for a while. In the evening, I would write down my favorite moment.',
+      'At a small station we bought tea and went back to our seats. A few minutes later, the train crossed a bridge over a river. I took a picture because I wanted to remember the view.',
+      'I would start early because the market is less crowded then. After we tried some food, we could look for a small gift made nearby. I would also show them which bus goes back to the city center.',
+      'I also keep a little money for a change of plans. If it rains, I may need a shorter route or an indoor place to visit. I try to check prices before I leave so I can make a better choice.',
+      'On a group trip, we agree on one main activity each day. We leave the rest of the time free so everyone can do something they like. When I travel alone, I can change the whole plan if I find an interesting place.',
+      'For example, visitors could stay near a less crowded station and visit local museums there. This could bring business to other streets and reduce pressure in the center. Residents should be able to report new problems if they appear.',
+      'The return trip matters as much as the first one. I might skip an evening event if the last bus leaves too early. Clear schedules and safe places to wait would make the trip easier.'
+    ],
+    Society: [
+      'Last winter, a new family moved nearby. One neighbor told them where to buy food, and another showed them the bus stop. Seeing people welcome the family made me want to be more helpful too.',
+      'I walked with her to the entrance and put the bags where she pointed. She said one of the bags was too heavy to lift alone. The whole thing took only a minute, but it made her trip easier.',
+      'Our library has a table near the window where I like to sit. On some days, a staff member reads books to children in another room. This lets families enjoy a story while other visitors work in peace.',
+      'If I volunteered at a food program, I could start by packing bags once a week. Someone with more experience could show me what goes in each bag. After a few weeks, I could help a new person learn the same task.',
+      'For example, I could join a weekend walking group in a nearby park. I would see the same people often enough to learn their names. Over time, I might begin to arrange short walks with them after work.',
+      'Before opening a new park, I would ask a small group to try getting around it. One person might notice that a gate is too heavy, while another might need a quieter place to sit. Their comments would give the city clear changes to make.',
+      'If a town is changing a bus route, it could ask riders where they get on and off. It could share two possible routes and show how each would affect travel time. People could then comment on the plan before it is final.'
+    ],
+    Environment: [
+      'I usually take the path that runs past a pond. On the far side, there is a bench where I can take a short break. I like that the park gives people and birds room to be there together.',
+      'Last week, I used a glass jar to keep the rice I had left over. I ate it the next day instead of making a new meal. I try to begin with one habit that fits my normal day.',
+      'Last summer, I tried to walk at noon and felt tired almost at once. After that, I checked the weather the night before and moved my walk to an earlier time. A small change made it much more comfortable.',
+      'For example, the bus to the evening market stops before some people finish work. A later bus would help workers and shoppers. A safer walking route would also make it easier to reach the bus stop.',
+      'I could start by checking which rooms get the most sun. I would keep those rooms shaded in the afternoon and open the windows only when the air outside was cooler. Then I could compare one week with the next.',
+      'For example, a building plan could keep a strip of plants next to a stream. That would give animals cover as they move. People who study local wildlife could help choose the width and location.',
+      'For example, a town could provide help to move furniture before repeated floods. It could also spend money on protection for whole streets. I would start with places that face the most damage and have the fewest resources.'
+    ],
+    Work: [
+      'We began by finding our school on a map. Then we drew a simple route to the library and checked it outside. I enjoyed breaking a hard task into small steps and watching the other student use them.',
+      'Before the event, we had a short meeting to check what was ready. I found that we had spare paper and used it to make the missing signs. Next time, I would set an earlier time to check each task.',
+      'I check the time, place, and names first. If I am sharing a file, I open it once to make sure it is the right one. I use a short list when there are many details to remember.',
+      'In the past, I started emails with too much background. My coworker showed me how a short first line could tell the reader what I needed. The rest of the message then explained why I was asking.',
+      'Before I start, I choose one task I can finish before lunch. If a message arrives, I check it at the next break. At the end of the day, I close the computer and put it away.',
+      'For example, a worker might prevent a problem by training a new person. A monthly count of orders would miss that effort. A review could include a short example of how that training helped the team.',
+      'For a support job, each person could answer the same sample question from a customer. The interviewer could check whether the answer is clear and helpful. Using the same task makes it easier to explain each decision.'
+    ],
+    Culture: [
+      'In the evening, we put the lamps near the front door. My cousins and I share the sweets we helped to make. I like hearing the older people tell us how they celebrated when they were young.',
+      'The car was quiet before the song began because everyone was tired. Then my brother turned it up and started singing. Soon the rest of us joined in, even though we did not know all the words.',
+      'At home, we spread batter on a hot pan and wait for the edges to turn brown. We place the potato in the middle and fold the dosa. I like sharing the first one while it is still hot.',
+      'At first the crow cannot reach the water with its beak. It notices small stones on the ground and tries them one at a time. I would ask children to guess what will happen before I tell them the ending.',
+      'I asked whether the family cooked the same food on ordinary days. They explained that some dishes took too long to make often. Knowing how much work went into the meal helped me understand why it felt special.',
+      'A school could record a story with the speaker’s permission and let children listen to it again. Children could also learn words they can use with relatives at home. Local speakers should choose what they want to share.',
+      'For example, visitors could attend a public dance, while a family ceremony could stay private. Local organizers could explain the difference when they sell tickets. This gives visitors a clear way to take part respectfully.'
+    ],
+    'Abstract Ideas': [
+      'I once called a friend after a difficult day. They asked me what happened and waited while I found the words. Later, they sent a short message to see how I was. Those small actions made me feel supported.',
+      'Before I joined, I practiced alone and stopped whenever I made a mistake. In class, I heard other people make mistakes and keep talking. I learned that I could finish an answer even if one sentence was hard.',
+      'At first, I needed notes for every sentence. I practiced a little each day and began to use fewer notes. When I told a story without looking down, I knew the practice was starting to help.',
+      'A teacher could give runners a record of their own times. Even if they do not win, they can see whether they ran faster than last week. This keeps the focus on what each person can improve.',
+      'I wrote down how long the bus took on three different mornings. It arrived on time twice, and even the slow trip was close to my usual travel time. That gave me a better reason to use it.',
+      'For example, a school might give everyone the same amount of time on a test. It might also give extra time to a student who needs a screen reader. Discussing the reason for each choice helps people understand it.',
+      'I would ask neighbors to agree on a time when everyone can rest. People could still play music during the day and use headphones later. The rule would work best if everyone could talk about what they need.'
+    ]
+  };
+
   const difficulties = ['Basic', 'Intermediate', 'Advanced'];
   const levels = ['Foundation', 'Developing', 'Competent', 'Advanced', 'Expert'];
   const levelMinimums = [0, 4.5, 6, 7, 8];
@@ -280,7 +448,8 @@
             level === 'Intermediate' ? 'How might someone in a different situation see this?' : 'Why does this matter to you?'
         ],
         vocabulary: [...group.vocabulary.split(';').map(item => item.split('|')), [phrase, phraseMeanings[groupIndex][index]]],
-        opening: 'I would like to talk about ' + focus + ', and I will start with an example.'
+        sample: sampleResponses[category][index],
+        sampleDetail: sampleDetails[category][index]
       };
     })
   );
@@ -313,118 +482,61 @@
         this.context.resume().catch(() => {});
       } catch { /* Sound is optional. */ }
     },
-    play(tick = false) {
+    play() {
       if (state.settings.muted || this.context?.state !== 'running') return;
       const oscillator = this.context.createOscillator();
       const gain = this.context.createGain();
       const now = this.context.currentTime;
-      oscillator.frequency.value = tick ? 410 : 710;
-      gain.gain.setValueAtTime(tick ? .035 : .13, now);
-      gain.gain.exponentialRampToValueAtTime(.001, now + (tick ? .035 : .24));
+      oscillator.frequency.value = 710;
+      gain.gain.setValueAtTime(.13, now);
+      gain.gain.exponentialRampToValueAtTime(.001, now + .24);
       oscillator.connect(gain).connect(this.context.destination);
       oscillator.start(now);
-      oscillator.stop(now + (tick ? .04 : .25));
+      oscillator.stop(now + .25);
     }
   };
 
-  const GearController = {
-    angle: 0, pointer: null, spinning: false, lastTooth: 0,
-    init() {
-      const points = Array.from({length: 48}, (_, index) => {
-        const angle = (index / 48 * 360 - 90) * Math.PI / 180;
-        const radius = index % 4 < 2 ? 137 : 116;
-        return [150 + Math.cos(angle) * radius, 150 + Math.sin(angle) * radius].map(n => n.toFixed(2)).join(' ');
-      });
-      for (const id of ['gear-teeth', 'gear-shadow']) $(id).setAttribute('d', 'M' + points.join('L') + 'Z');
-      on('hero-spin', 'click', () => this.spin(11, true));
-      on('spin', 'click', () => this.spin(11, true));
-      on('spin-again', 'click', () => this.spin(11, false));
-      on('gear', 'click', event => { if (event.detail === 0) this.spin(11, true); });
-      on('gear', 'pointerdown', event => {
-        if (reduced.matches) return;
-        if (this.spinning || this.pointer || event.button !== 0 || UIController.sessionBusy()) return;
-        Sound.prepare();
-        const rect = $('gear').getBoundingClientRect();
-        this.pointer = {id: event.pointerId, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2,
-          time: performance.now(), velocity: 0, distance: 0};
-        this.pointer.angle = this.pointerAngle(event);
-        $('gear').setPointerCapture(event.pointerId);
-        $('gear').classList.add('engaged');
-      });
-      on('gear', 'pointermove', event => {
-        const drag = this.pointer;
-        if (!drag || drag.id !== event.pointerId) return;
-        const angle = this.pointerAngle(event);
-        const delta = (angle - drag.angle + 540) % 360 - 180;
-        const now = performance.now();
-        drag.velocity = clamp(delta * 16 / Math.max(10, now - drag.time), -28, 28);
-        drag.distance += Math.abs(delta);
-        drag.angle = angle;
-        drag.time = now;
-        this.rotate(delta);
-      });
-      const release = event => {
-        const drag = this.pointer;
-        if (!drag || drag.id !== event.pointerId) return;
-        this.pointer = null;
-        if (event.type === 'pointerup') {
-          const velocity = performance.now() - drag.time < 110 ? drag.velocity : 0;
-          this.spin(drag.distance < 4 ? 11 : (Math.sign(velocity) || 1) * Math.max(3, Math.abs(velocity)), true);
-        } else $('gear').classList.remove('engaged');
-      };
-      on('gear', 'pointerup', release);
-      on('gear', 'pointercancel', release);
-      on('gear', 'lostpointercapture', release);
-      on('gear', 'click', event => { if (reduced.matches && event.detail > 0) this.spin(0, true); });
-    },
-    pointerAngle(event) {
-      return Math.atan2(event.clientY - this.pointer.y, event.clientX - this.pointer.x) * 180 / Math.PI;
-    },
-    rotate(delta) {
-      this.angle += delta;
-      $('gear-svg').style.transform = 'rotate(' + (this.angle % 360) + 'deg)';
-      const tooth = Math.floor(this.angle / 30);
-      if (tooth !== this.lastTooth) Sound.play(true);
-      this.lastTooth = tooth;
-    },
-    spin(speed, jump) {
-      if (this.spinning || this.pointer || UIController.sessionBusy()) return;
-      Sound.prepare();
-      this.spinning = true;
-      UIController.controls();
-      $('gear').classList.add('engaged');
-      $('gear-hint').textContent = 'Picking a topic…';
-      const finish = () => {
-        this.spinning = false;
-        $('gear').classList.remove('engaged');
-        $('gear-hint').textContent = reduced.matches ? 'Press Spin to get your topic' : 'Drag the gear to get your topic';
-        const topic = TopicEngine.choose();
-        UIController.controls();
-        if (!topic) { toast('No topics match those filters.'); return; }
-        if (navigator.vibrate && !reduced.matches) navigator.vibrate(18);
-        UIController.topic(topic);
-        UIController.dashboard();
-        if (jump) {
-          $('topic-panel').scrollIntoView({block: 'start'});
-          $('topic-title').focus({preventScroll: true});
-        }
-      };
-      if (reduced.matches) { finish(); return; }
-      let previous = performance.now();
-      const frame = now => {
-        const step = clamp((now - previous) / 16.67, .25, 3);
-        previous = now;
-        this.rotate(speed * step);
-        speed *= Math.pow(.94, step);
-        if (Math.abs(speed) > .25) requestAnimationFrame(frame);
-        else finish();
-      };
-      requestAnimationFrame(frame);
-    }
-  };
 
   function duration() {
     return $('duration').value === 'custom' ? clamp(Math.round(Number($('custom').value) || 90), 5, 3600) : Number($('duration').value);
+  }
+
+  function sampleForTime(topic, seconds) {
+    const budget = Math.round(seconds * 100 / 60);
+    const sentences = topic.sample.match(/[^.!?]+[.!?]/g).map(sentence => sentence.trim());
+    const conclusion = sentences.pop();
+    const detail = topic.sampleDetail.match(/[^.!?]+[.!?]/g).map(sentence => sentence.trim());
+    const body = [...sentences, ...detail];
+    const selected = [body[0]];
+    let words = wordsOf(body[0]).length;
+    const closingWords = wordsOf(conclusion).length;
+    const includeClosing = words + closingWords <= budget;
+    const bodyBudget = includeClosing ? budget - closingWords : budget;
+    for (const sentence of body.slice(1)) {
+      const length = wordsOf(sentence).length;
+      if (words + length > bodyBudget) break;
+      selected.push(sentence);
+      words += length;
+    }
+    if (includeClosing) selected.push(conclusion);
+    return selected.join(' ');
+  }
+
+  function sampleRounds(seconds) {
+    const count = Math.ceil(seconds / 60);
+    const shorter = Math.floor(seconds / count);
+    const longerCount = seconds % count;
+    if (!longerCount) return [{seconds: shorter, count}];
+    return [
+      {seconds: shorter + 1, count: longerCount},
+      {seconds: shorter, count: count - longerCount}
+    ];
+  }
+
+  function speakingTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remainder = seconds % 60;
+    return [minutes && minutes + ' min', remainder && remainder + ' sec'].filter(Boolean).join(' ');
   }
 
   const TimerController = {
@@ -510,7 +622,7 @@
     confidence: null, pauses: 0,
     mode: () => document.querySelector('input[name="mode"]:checked').value,
     async start() {
-      if (this.active || this.pending || GearController.spinning) return;
+      if (this.active || this.pending) return;
       if (TimerController.phase === 'prep') { toast('Finish preparation or reset the timer before recording.'); return; }
       if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
         $('media-status').textContent = 'Recording requires a supported browser on HTTPS or localhost. You can still type a transcript.';
@@ -824,7 +936,7 @@
       if (time === settings.reminder && settings.reminded !== date) {
         settings.reminded = date;
         StorageService.save();
-        try { new Notification('Time to practice with SpeakSpark', {body: 'Spin for a topic and practice a short response.'}); }
+        try { new Notification('Time to practice with SpeakSpark', {body: 'Pick a topic and practice a short response.'}); }
         catch { toast('Time for your daily speaking practice.'); }
       }
     }
@@ -930,22 +1042,32 @@
     controls() {
       const {active, pending} = RecorderController;
       const {phase, running} = TimerController;
-      const spinning = GearController.spinning;
-      for (const id of ['gear', 'hero-spin', 'spin', 'spin-again', 'level-filter', 'category-filter']) $(id).disabled = this.sessionBusy() || spinning;
+      for (const id of ['hero-start', 'pick-topic', 'level-filter', 'category-filter']) $(id).disabled = this.sessionBusy();
       for (const id of ['duration', 'prep', 'custom']) $(id).disabled = active || pending || this.analyzing || ['prep', 'speak'].includes(phase);
       for (const radio of all('[name="mode"]')) radio.disabled = active || pending || this.analyzing;
-      $('record').disabled = active || pending || this.analyzing || spinning || phase === 'prep';
+      $('record').disabled = active || pending || this.analyzing || phase === 'prep';
       $('stop').disabled = !active || pending;
-      $('timer-start').disabled = active || pending || running || spinning || this.analyzing;
+      $('timer-start').disabled = active || pending || running || this.analyzing;
       $('timer-start').textContent = running ? 'Running' :
         ['prep', 'speak'].includes(phase) ? 'Resume' : Number($('prep').value) ? 'Start prep' : 'Start timer';
       $('timer-pause').disabled = active || !running || pending;
       $('timer-reset').disabled = active || pending || this.analyzing;
-      $('analyze').disabled = active || pending || this.analyzing || spinning || phase === 'prep';
+      $('analyze').disabled = active || pending || this.analyzing || phase === 'prep';
       $('analyze').textContent = this.analyzing ? 'Analyzing…' : 'Analyze response';
       $('redo').disabled = active || pending || this.analyzing;
-      $('reset-data').disabled = active || pending || this.analyzing || spinning;
+      $('reset-data').disabled = active || pending || this.analyzing;
       $('transcript').readOnly = active || pending || this.analyzing;
+    },
+    pickTopic(jump) {
+      if (this.sessionBusy()) return;
+      const topic = TopicEngine.choose();
+      if (!topic) { toast('No topics match those filters.'); return; }
+      this.topic(topic);
+      this.dashboard();
+      if (jump) {
+        $('topic-panel').scrollIntoView({block: 'start'});
+        $('topic-title').focus({preventScroll: true});
+      }
     },
     topic(topic) {
       const box = $('topic');
@@ -956,12 +1078,35 @@
         topic.vocabulary.map(([term, meaning]) => '<div><dt>' + esc(term) + '</dt><dd>' + esc(meaning) + '</dd></div>').join('') +
         '</dl></details><details open><summary>Suggested structure</summary><ol><li>Opening — introduce the topic and your position.</li>' +
         '<li>Main points — explain your two most important ideas.</li><li>Example — name a specific person, place, or situation.</li>' +
-        '<li>Conclusion — recap the main point in one sentence.</li></ol></details><div><h4>Sample opening</h4><p>“' +
-        esc(topic.opening) + '”</p></div>';
+        '<li>Conclusion — recap the main point in one sentence.</li></ol></details>' +
+        '<details class="sample-response" open><summary>Read-aloud script</summary><div id="topic-sample"></div></details>';
+      this.updateTopicSample();
       box.classList.remove('topic-in');
       requestAnimationFrame(() => box.classList.add('topic-in'));
-      $('spin-again').querySelector('span').textContent = 'Spin again';
+      $('pick-topic').querySelector('span').textContent = 'Pick another topic';
       $('continue-session').hidden = false;
+    },
+    updateTopicSample() {
+      const box = $('topic-sample');
+      const topic = TopicEngine.current;
+      if (!box || !topic) return;
+      const seconds = duration();
+      const intro = '<p><strong>' + speakingTime(seconds) + '</strong>' +
+        ' · Read every sentence aloud. Take a short breath between sentences and keep a steady pace.</p>';
+      if (seconds <= 60) {
+        box.innerHTML = intro + '<blockquote>' + esc(sampleForTime(topic, seconds)) + '</blockquote>';
+        return;
+      }
+      let round = 1;
+      const scripts = sampleRounds(seconds).map(group => {
+        const lastRound = round + group.count - 1;
+        const heading = group.count === 1 ? 'Round ' + round : 'Rounds ' + round + '–' + lastRound;
+        round = lastRound + 1;
+        return '<h4>' + heading + ' · ' + speakingTime(group.seconds) + ' each</h4>' +
+          '<blockquote>' + esc(sampleForTime(topic, group.seconds)) + '</blockquote>';
+      });
+      box.innerHTML = intro + '<p>Read the script once per round. When several rounds share a script, read the same words again for each round.</p>' +
+        scripts.join('');
     },
     async analyze() {
       if (this.analyzing || RecorderController.active || RecorderController.pending) return;
@@ -1041,11 +1186,11 @@
         '</div><p><strong>Next practice</strong> · ' + level.difficulty + ', ' + level.time / 60 + ' min</p><p class="muted">' + esc(focus) +
         '</p><button type="button" class="button secondary" id="use-level">Use this practice plan</button>';
       on('use-level', 'click', () => {
-        if (this.sessionBusy() || GearController.spinning) { toast('Finish or reset your current session first.'); return; }
+        if (this.sessionBusy()) { toast('Finish or reset your current session first.'); return; }
         $('level-filter').value = level.difficulty;
         $('duration').value = String(level.time);
         $('duration').dispatchEvent(new Event('change'));
-        GearController.spin(11, true);
+        this.pickTopic(true);
       });
       const byDay = new Map();
       for (const entry of state.sessions) {
@@ -1097,7 +1242,7 @@
         longest = Math.max(longest, consecutive);
         previous = utc;
       }
-      const badges = [['First Spin', state.spun], ['7-Day Streak', Math.max(streak, longest) >= 7],
+      const badges = [['First Topic', state.spun], ['7-Day Streak', Math.max(streak, longest) >= 7],
         ['Band Up', state.sessions.some(entry => entry.feedback.band >= first + .5)], ['10 Hours Spoken', total >= 36000]];
       $('badges').innerHTML = badges.map(([name, earned]) => '<span class="badge' + (earned ? '' : ' locked') + '">' +
         (earned ? '✓ ' : '○ ') + name + '<span class="muted"> · ' + (earned ? 'Earned' : 'Locked') + '</span></span>').join('');
@@ -1141,11 +1286,8 @@
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
     if (!state.settings.theme) { applyTheme(); UIController.dashboard(); if (UIController.latest) Charts.radar(UIController.latest.feedback.scored); }
   });
-  if (reduced.matches) $('gear-hint').textContent = 'Press Spin to get your topic';
-  reduced.addEventListener('change', () => {
-    if (!GearController.spinning) $('gear-hint').textContent = reduced.matches ? 'Press Spin to get your topic' : 'Drag the gear to get your topic';
-  });
-  GearController.init();
+  on('hero-start', 'click', () => UIController.pickTopic(true));
+  on('pick-topic', 'click', () => UIController.pickTopic(false));
   $('sound').setAttribute('aria-pressed', String(Boolean(state.settings.muted)));
   on('sound', 'click', () => {
     state.settings.muted = !state.settings.muted;
@@ -1163,8 +1305,14 @@
   on('duration', 'change', () => {
     $('custom-wrap').hidden = $('duration').value !== 'custom';
     TimerController.reset();
+    UIController.updateTopicSample();
   });
-  on('custom', 'change', () => { $('custom').value = duration(); TimerController.reset(); });
+  on('custom', 'input', () => UIController.updateTopicSample());
+  on('custom', 'change', () => {
+    $('custom').value = duration();
+    TimerController.reset();
+    UIController.updateTopicSample();
+  });
   on('prep', 'change', () => TimerController.reset());
   on('timer-start', 'click', () => TimerController.start());
   on('timer-pause', 'click', () => TimerController.pause());
@@ -1277,8 +1425,8 @@
       UIController.latest = null;
       UIController.selected.clear();
       TopicEngine.current = null;
-      $('topic').innerHTML = '<h3>Your topic</h3><p>Spin the gear to get a speaking prompt.</p>';
-      $('spin-again').querySelector('span').textContent = 'Pick a topic';
+      $('topic').innerHTML = '<h3>Your topic</h3><p>Pick a topic to get a speaking prompt.</p>';
+      $('pick-topic').querySelector('span').textContent = 'Pick a topic';
       $('continue-session').hidden = true;
       $('level-filter').value = $('category-filter').value = $('search').value = $('history-mode').value = '';
       $('notes').value = $('comparison').textContent = '';

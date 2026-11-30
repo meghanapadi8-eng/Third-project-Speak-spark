@@ -64,31 +64,6 @@ h1 em {font-style:normal;color:var(--accent)}
 .hero-meta {display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:26px;color:var(--muted);font-size:.79rem;font-weight:600}
 .hero-meta span {display:flex;align-items:center;gap:6px}
 .hero-meta i {width:5px;height:5px;background:var(--accent);border-radius:50%}
-.wheel-panel {
-  --line:#61483b;--panel:#2a211b;--muted:#e2c9b6;--accent:#ffc396;
-  position:relative;color:#fff5ea;border:1px solid #5c3e30;border-radius:26px;
-  background:radial-gradient(ellipse at 50% 53%,#9c4a2e 0%,#472c22 44%,#221915 79%);
-  padding:15px 17px 17px;box-shadow:0 20px 44px #24110936;overflow:hidden;
-}
-.wheel-panel::before {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 1px 1px,#ffd8b125 1px,transparent 0) 0 0/18px 18px;mask-image:linear-gradient(black,#0002)}
-.wheel-top,.wheel-bottom {position:relative;z-index:2}
-.wheel-top {display:flex;justify-content:space-between;align-items:center;color:#ffe8d5;font-size:.72rem;font-weight:700;letter-spacing:.13em}
-.wheel-top span {display:flex;gap:8px;align-items:center}
-.wheel-top i {width:7px;height:7px;border-radius:50%;background:#ff9a65;box-shadow:0 0 12px #ff9a65}
-.wheel-stage {position:relative;display:grid;place-items:center;isolation:isolate;height:clamp(227px,62vw,344px)}
-.orbit {position:absolute;border:1px solid #ffcb9f4a;border-radius:50%;aspect-ratio:1;pointer-events:none}
-.orbit-outer {width:min(96%,350px);border-style:dashed}
-.orbit-inner {width:min(84%,306px)}
-.orbit-dot {position:absolute;left:19%;top:28%;width:7px;height:7px;border-radius:50%;background:#ffc18f;box-shadow:0 0 15px #ff9f68}
-.spark {position:absolute;color:#ffcc9f;pointer-events:none}
-.spark-one {top:18%;right:13%;font-size:1.4rem}.spark-two {bottom:14%;right:17%}.spark-three {bottom:18%;left:13%}
-.gear-button {display:grid;place-items:center;width:clamp(180px,56vw,278px);aspect-ratio:1;background:none;border:0;padding:0;z-index:1;border-radius:50%;touch-action:none;cursor:grab;animation:breathe 4s ease-in-out infinite}
-.gear-button.engaged {cursor:grabbing;animation:none;opacity:1}
-.gear {width:100%;height:100%;filter:drop-shadow(0 12px 23px #240b06a0);pointer-events:none}
-@keyframes breathe {50% {transform:scale(1.025)}}
-.wheel-bottom {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:9px}
-.wheel-bottom p {font-size:.79rem;color:#f1d5c2}
-.gear-spin {background:#ffbc8c;border-color:#ffcfaa;color:#2d180e;min-height:40px}
 .how {padding:31px 0 34px}
 .how h2 {font-size:1.5rem;margin-bottom:16px}
 .steps,.practice-grid,.dashboard,.target-grid {display:grid;gap:14px}
@@ -114,6 +89,9 @@ legend {color:var(--muted);font-size:.83rem;padding:0 5px}
 .choice input,input[type=checkbox] {width:auto;accent-color:var(--button)}
 #media-status,#topic p {color:var(--muted);font-size:.9rem}
 #topic {display:grid;gap:12px}
+.sample-response {background:var(--raised)}
+#topic-sample {display:grid;gap:8px;margin-top:8px}
+#topic-sample blockquote {margin:0;padding:8px 12px;border-inline-start:2px solid var(--accent);line-height:1.6}
 .topic-in {animation:appear .32s ease-out}
 @keyframes appear {from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:none}}
 .reveal {animation:appear .4s ease-out}
@@ -170,15 +148,12 @@ footer .shell {display:flex;justify-content:space-between;align-items:center;gap
   .nav {flex-wrap:nowrap;padding:0}
   nav {width:auto;order:0;justify-content:center}
   nav a {padding:8px 10px;font-size:.9rem}
-  .hero-grid {grid-template-columns:1.09fr 1fr;gap:28px;padding-block:52px}
-  .wheel-stage {height:clamp(235px,28vw,344px)}
-  .gear-button {width:clamp(185px,24vw,278px)}
+  .hero-grid {padding-block:52px}
   .steps,.target-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
   .practice-grid,.dashboard {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:1050px) {
-  .hero-grid {gap:55px;padding-block:54px}
-  .wheel-panel {padding:19px 22px 22px}
+  .hero-grid {padding-block:54px}
   .hero .button {padding:11px 18px;min-height:48px}
   .step,.panel {padding:22px}
   .steps,.dashboard,.practice-grid,.target-grid {gap:17px}
@@ -220,5 +195,4 @@ footer .shell {display:flex;justify-content:space-between;align-items:center;gap
 }
 @media (max-width:390px) {
   .hero-meta {gap:5px 10px;font-size:.74rem}
-  .wheel-bottom .button {padding-inline:9px}
 }

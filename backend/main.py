@@ -12,7 +12,7 @@ import sqlite3
 import subprocess
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 
@@ -226,6 +226,13 @@ def home():
 
 @app.api_route("/{asset}", methods=["GET", "HEAD"], include_in_schema=False)
 def frontend(asset: str):
-    if asset not in {"index.html", "style.css", "app.js", "analysis.js"}:
+    redirects = {
+        "home": "/#home", "learn": "/#learn", "learn.html": "/#learn",
+        "practice": "/#practice", "progress": "/#progress",
+        "targets": "/#targets", "history": "/#history",
+    }
+    if asset in redirects:
+        return RedirectResponse(redirects[asset], status_code=302, headers={"Cache-Control": "no-cache"})
+    if asset not in {"index.html", "style.css", "app.js", "analysis.js", "learn.css", "learn-data.js", "learn.js"}:
         raise HTTPException(404, "Not found.")
     return FileResponse(ROOT / asset, headers={"Cache-Control": "no-cache"})

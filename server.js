@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 const {createServer} = require('node:http');
 const {readFileSync, mkdirSync} = require('node:fs');
@@ -32,7 +32,19 @@ const pages = new Map([
   ['/index.html', ['index.html', 'text/html']],
   ['/style.css', ['style.css', 'text/css']],
   ['/app.js', ['app.js', 'text/javascript']],
-  ['/analysis.js', ['analysis.js', 'text/javascript']]
+  ['/analysis.js', ['analysis.js', 'text/javascript']],
+  ['/learn.css', ['learn.css', 'text/css']],
+  ['/learn-data.js', ['learn-data.js', 'text/javascript']],
+  ['/learn.js', ['learn.js', 'text/javascript']]
+]);
+const pageRedirects = new Map([
+  ['/home', '/#home'],
+  ['/learn', '/#learn'],
+  ['/learn.html', '/#learn'],
+  ['/practice', '/#practice'],
+  ['/progress', '/#progress'],
+  ['/targets', '/#targets'],
+  ['/history', '/#history']
 ]);
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
@@ -90,6 +102,11 @@ const server = createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
+    const redirect = pageRedirects.get(path);
+    if (redirect && ['GET', 'HEAD'].includes(req.method)) {
+      res.writeHead(302, {Location: redirect, 'Cache-Control': 'no-cache'});
+      return res.end();
+    }
     const page = pages.get(path);
     if (page && ['GET', 'HEAD'].includes(req.method)) {
       const [file, type] = page;

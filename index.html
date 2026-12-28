@@ -13,8 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="learn.css">
 <script defer src="analysis.js"></script>
 <script defer src="app.js"></script>
+<script defer src="learn-data.js"></script>
+<script defer src="learn.js"></script>
 <title>SpeakSpark — English speaking practice</title>
 </head>
 <body>
@@ -30,7 +33,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="shell nav">
 <a class="brand" href="#home"><span class="brand-icon"><svg><use href="#i-star"/></svg></span>Speak<span>Spark</span></a>
-<nav aria-label="Main navigation"><a class="active" href="#home" aria-current="location">Home</a><a href="#practice">Practice</a><a href="#progress">Progress</a><a href="#targets">Targets</a><a href="#history">History</a></nav>
+<nav aria-label="Main navigation"><a class="active" href="#home" aria-current="location">Home</a><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#progress">Progress</a><a href="#targets">Targets</a><a href="#history">History</a></nav>
 <div class="nav-tools"><span class="streak"><svg><use href="#i-flame"/></svg><span id="nav-streak">0</span> day streak</span><button id="sound" class="icon-button" type="button" aria-label="Mute timer sounds" aria-pressed="false"><svg><use href="#i-sound"/></svg></button><button id="theme" class="icon-button" type="button" aria-label="Toggle color theme"><svg><use href="#i-sun"/></svg></button></div>
 </div></header>
 <main id="main">
@@ -53,7 +56,15 @@
 <article class="step"><span class="step-icon amber"><svg><use href="#i-chart"/></svg></span><div><h3>Review your feedback</h3><p>See your estimated scores and what to work on next.</p></div></article>
 </div>
 </section>
-<section id="practice" class="shell section">
+<section id="learn" class="shell section" aria-labelledby="learn-title" hidden>
+<div class="section-head"><h2 id="learn-title">Learn</h2><p class="muted">Build vocabulary, natural sentences, and everyday idioms offline with spaced-repetition reviews. Your streak is shared with Practice.</p></div>
+<div id="learn-tablist" class="learn-tabs" role="tablist" aria-label="Learning dashboards"></div>
+<div id="learn-panel-today" role="tabpanel" aria-labelledby="learn-tab-today"></div>
+<div id="learn-panel-words" role="tabpanel" aria-labelledby="learn-tab-words" hidden></div>
+<div id="learn-panel-sentences" role="tabpanel" aria-labelledby="learn-tab-sentences" hidden></div>
+<div id="learn-panel-idioms" role="tabpanel" aria-labelledby="learn-tab-idioms" hidden></div>
+</section>
+<section id="practice" class="shell section" hidden>
 <div class="section-head"><h2>Practice studio</h2><p class="muted">Choose a prompt, set your pace, and speak.</p></div>
 <div class="practice-grid">
 <article class="panel topic-panel" id="topic-panel">
@@ -84,11 +95,11 @@
 </div>
 <article class="panel results" id="results" hidden><h3>Session feedback</h3><p class="muted">IELTS-style and CEFR estimates from transcript signals.</p><div id="result-body" tabindex="-1"></div><canvas id="radar" width="440" height="280" role="img" aria-label="Radar chart of estimated speaking scores"></canvas></article>
 </section>
-<section id="progress" class="shell section"><div class="section-head"><h2>Your progress</h2></div><div class="dashboard"><article class="panel"><h3>Your level</h3><div id="level-path"></div></article><article class="panel"><h3>Practice activity</h3><div id="heatmap" aria-label="Practice activity over the last 35 days"></div><canvas id="weekly-chart" width="520" height="185" role="img" aria-label="Sessions for each of the last seven days"></canvas><canvas id="monthly-chart" width="520" height="185" role="img" aria-label="Band trend for the last 30 days"></canvas></article></div></section>
-<section id="targets" class="shell section"><div class="section-head"><h2>Practice goals</h2></div><div id="target-grid" class="target-grid"></div><article class="panel milestone"><h3>Milestones</h3><div id="badges"></div><label>Daily reminder time<input id="reminder-time" type="time" value="18:00"></label><button class="button secondary" id="reminder">Enable daily reminder</button><p class="muted">Reminders work while this page is open and your browser allows notifications.</p></article></section>
-<section id="history" class="shell section"><div class="section-head"><h2>Session history</h2></div><article class="panel"><div class="filters"><label>Search sessions<input id="search" type="search" placeholder="Search by topic"></label><label>Mode<select id="history-mode"><option value="">All modes</option><option value="voice">Voice</option><option value="video">Video</option></select></label></div><div class="actions"><button class="button secondary" id="export-json">Export JSON</button><button class="button secondary" id="export-csv">Export CSV</button><button class="button secondary" id="compare">Compare two</button></div><p id="comparison" role="status"></p><div id="history-list"></div><button class="button danger" id="reset-data">Reset all data</button></article></section>
+<section id="progress" class="shell section" hidden><div class="section-head"><h2>Your progress</h2></div><div class="dashboard"><article class="panel"><h3>Your level</h3><div id="level-path"></div></article><article class="panel"><h3>Practice activity</h3><div id="heatmap" aria-label="Practice activity over the last 35 days"></div><canvas id="weekly-chart" width="520" height="185" role="img" aria-label="Sessions for each of the last seven days"></canvas><canvas id="monthly-chart" width="520" height="185" role="img" aria-label="Band trend for the last 30 days"></canvas></article></div></section>
+<section id="targets" class="shell section" hidden><div class="section-head"><h2>Practice goals</h2></div><div id="target-grid" class="target-grid"></div><article class="panel milestone"><h3>Milestones</h3><div id="badges"></div><label>Daily reminder time<input id="reminder-time" type="time" value="18:00"></label><button class="button secondary" id="reminder">Enable daily reminder</button><p class="muted">Reminders work while this page is open and your browser allows notifications.</p></article></section>
+<section id="history" class="shell section" hidden><div class="section-head"><h2>Session history</h2></div><article class="panel"><div class="filters"><label>Search sessions<input id="search" type="search" placeholder="Search by topic"></label><label>Mode<select id="history-mode"><option value="">All modes</option><option value="voice">Voice</option><option value="video">Video</option></select></label></div><div class="actions"><button class="button secondary" id="export-json">Export JSON</button><button class="button secondary" id="export-csv">Export CSV</button><button class="button secondary" id="compare">Compare two</button></div><p id="comparison" role="status"></p><div id="history-list"></div><button class="button danger" id="reset-data">Reset all data</button></article></section>
 </main>
-<footer><div class="shell"><a class="brand" href="#home"><span class="brand-icon"><svg><use href="#i-star"/></svg></span>Speak<span>Spark</span></a><p>English speaking practice at your pace.</p><a href="#home">Back to top ↑</a></div></footer>
+<footer><div class="shell"><a class="brand" href="#home"><span class="brand-icon"><svg><use href="#i-star"/></svg></span>Speak<span>Spark</span></a><p>English speaking practice at your pace.</p><a href="#home">Back to home ↑</a></div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

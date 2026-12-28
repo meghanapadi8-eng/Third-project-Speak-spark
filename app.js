@@ -39,7 +39,7 @@
 
   const StorageService = {
     key: 'speakgear-v1',
-    empty: () => ({version: 1, sessions: [], recent: [], goals: {}, settings: {}, spun: false}),
+    empty: () => ({version: 1, sessions: [], recent: [], goals: {}, settings: {}, spun: false, learn: {items: {}, days: {}}}),
     load() {
       try {
         const saved = JSON.parse(localStorage.getItem(this.key));
@@ -106,6 +106,7 @@
             reminderText();
             $('sound').setAttribute('aria-pressed', String(Boolean(state.settings.muted)));
             UIController.dashboard();
+            window.dispatchEvent(new Event('speakspark:state-change'));
           }
         }
         if (localStorage.getItem(StorageService.key)) this.schedule();
@@ -903,6 +904,7 @@
       return state.sessions.filter(session => dayKey(session.date).slice(0, 7) === dayKey(now).slice(0, 7));
     },
     streak() {
+      if (globalThis.SpeakSparkLearn?.computeStreaks) return globalThis.SpeakSparkLearn.computeStreaks().current;
       const dates = new Set(state.sessions.map(session => dayKey(session.date)));
       const start = dates.has(dayKey(new Date())) ? 0 : 1;
       let index = start;
@@ -1065,6 +1067,8 @@
       this.topic(topic);
       this.dashboard();
       if (jump) {
+        if (location.hash !== '#practice') location.hash = '#practice';
+        else syncNav();
         $('topic-panel').scrollIntoView({block: 'start'});
         $('topic-title').focus({preventScroll: true});
       }
@@ -1213,7 +1217,7 @@
       this.history();
     },
     targets(level, streak) {
-      const scopes = ['daily', 'weekly', 'monthly'];
+      const scopes = ['daily'];
       $('target-grid').innerHTML = scopes.map(scope => {
         const label = scope[0].toUpperCase() + scope.slice(1);
         const metrics = TargetManager.metrics(scope, level);
@@ -1232,7 +1236,8 @@
       }).join('');
       const first = state.sessions[0]?.feedback.band;
       const total = state.sessions.reduce((sum, entry) => sum + entry.feedback.seconds, 0);
-      const earnedDays = [...new Set(state.sessions.map(entry => dayKey(entry.date)))].sort();
+      const shared = globalThis.SpeakSparkLearn?.computeStreaks?.();
+      const earnedDays = shared ? [...shared.earned].sort() : [...new Set(state.sessions.map(entry => dayKey(entry.date)))].sort();
       let longest = 0;
       let consecutive = 0;
       let previous;
@@ -1437,20 +1442,61 @@
       reminderText();
       applyTheme();
       UIController.dashboard();
+      window.dispatchEvent(new Event('speakspark:state-change'));
       toast('SpeakSpark data cleared.');
     } catch { toast('Browser storage could not complete the reset.'); }
     finally { RecorderController.pending = false; UIController.controls(); }
   });
+  const VIEWS = {
+    home: ['home', 'how'],
+    learn: ['learn'],
+    practice: ['practice'],
+    progress: ['progress'],
+    targets: ['targets'],
+    history: ['history']
+  };
+  let activeView = null;
+  const viewFromHash = rawHash => {
+    const hash = rawHash || '#home';
+    if (hash.startsWith('#learn')) return 'learn';
+    const target = $(hash.slice(1));
+    const section = target?.closest('main > section');
+    if (section) {
+      if (section.id === 'how' || section.id === 'home') return 'home';
+      if (VIEWS[section.id]) return section.id;
+    }
+    const key = hash.slice(1);
+    return VIEWS[key] ? key : 'home';
+  };
   const syncNav = () => {
     const hash = location.hash || '#home';
-    const section = $(hash.slice(1))?.closest('main > section');
-    const id = section ? '#' + section.id : hash;
+    const view = viewFromHash(hash);
+    const visible = new Set(VIEWS[view]);
+    for (const section of all('main > section')) {
+      section.hidden = !visible.has(section.id);
+    }
     for (const link of all('nav a')) {
-      const active = link.hash === id;
+      const active = link.hash === '#' + view;
       link.classList.toggle('active', active);
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
+    if (view !== activeView) {
+      activeView = view;
+      if (view === 'progress') UIController.dashboard();
+      if (['#home', '#learn', '#practice', '#progress', '#targets', '#history'].includes(hash) || hash.startsWith('#learn-')) {
+        window.scrollTo({top: 0, behavior: 'auto'});
+      }
+    }
+  };
+  window.SpeakSparkCore = {
+    get state() { return state; },
+    save: () => StorageService.save(),
+    refresh: () => UIController.dashboard(),
+    toast,
+    esc,
+    dayKey,
+    dateAgo
   };
   window.addEventListener('hashchange', syncNav);
   syncNav();

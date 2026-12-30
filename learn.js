@@ -142,6 +142,7 @@
   function normalizeLearn(raw) {
     const base = raw && typeof raw === 'object' ? raw : emptyLearn();
     return {
+      ...base,
       items: base.items && typeof base.items === 'object' ? base.items : {},
       days: base.days && typeof base.days === 'object' ? base.days : {}
     };
@@ -305,13 +306,14 @@
   function ensureDay(dateStr = dayKey(new Date())) {
     const st = ensureLearnState();
     const goals = st.goals.learn;
-    let changed = false;
+    let changed = window.SpeakSparkGrammar?.initialize(st.learn) ?? false;
     if (!st.learn.days[dateStr] || typeof st.learn.days[dateStr] !== 'object') {
       const wordsPlan = pickDailyWords(st, dateStr, goals.words);
       st.learn.days[dateStr] = {
         words: [],
         sentences: [],
         idioms: [],
+        grammar: [],
         done: false,
         plan: {
           words: wordsPlan.newIds,
@@ -327,6 +329,7 @@
     if (!Array.isArray(dayObj.words)) { dayObj.words = []; changed = true; }
     if (!Array.isArray(dayObj.sentences)) { dayObj.sentences = []; changed = true; }
     if (!Array.isArray(dayObj.idioms)) { dayObj.idioms = []; changed = true; }
+    if (!Array.isArray(dayObj.grammar)) { dayObj.grammar = []; changed = true; }
     if (!dayObj.plan || typeof dayObj.plan !== 'object') {
       const wordsPlan = pickDailyWords(st, dateStr, goals.words);
       dayObj.plan = {
@@ -595,6 +598,7 @@
   // --- Tab & hash management ---
   function tabFromHash() {
     const hash = location.hash;
+    if (hash.startsWith('#learn-grammar-')) return 'grammar';
     const match = TABS.find(t => t.hash === hash);
     if (match) return match.id;
     if (hash.startsWith('#learn')) return 'today';
@@ -1303,6 +1307,7 @@
       panel.hidden = ui.tab !== tab.id;
       if (!panel.hidden && panels[tab.id] != null) panel.innerHTML = panels[tab.id];
     }
+    if (ui.tab === 'grammar') window.SpeakSparkGrammar?.render();
   }
 
   // --- Event delegation ---
@@ -1770,7 +1775,7 @@
     });
   }
 
-  globalThis.SpeakSparkLearn = {render, selectTab, computeStreaks};
+  globalThis.SpeakSparkLearn = {render, selectTab, computeStreaks, ensureDay};
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {

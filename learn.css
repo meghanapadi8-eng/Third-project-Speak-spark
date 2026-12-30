@@ -7,6 +7,56 @@
 #learn-links a {justify-content:space-between;min-height:42px;font-size:.9rem}
 .learn-tab-count {font-size:.76rem;font-variant-numeric:tabular-nums}
 
+/* Grammar dashboard and roadmap */
+.grammar-feature.panel {
+  background: linear-gradient(115deg, var(--raised), var(--panel));
+  border-inline-start: 4px solid var(--accent);
+  gap: 10px;
+}
+.grammar-feature h3 {font-size: clamp(1.65rem, 3vw, 2.4rem)}
+.grammar-actions {margin-top: 6px}
+.grammar-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 14px;
+}
+.grammar-levels progress {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--green);
+}
+.grammar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.grammar-list {list-style: none; padding: 0; margin: 0}
+.grammar-list li {border-top: 1px solid var(--line); padding: 13px 0}
+.grammar-list strong {font-size: .82rem; white-space: nowrap}
+.grammar-list .locked {color: var(--muted)}
+.grammar-list .open strong {color: var(--accent)}
+.grammar-list .mastered strong {color: var(--green)}
+.grammar-list a,.g-player a:not(.button) {color:var(--accent);text-decoration:underline;text-underline-offset:4px;padding-block:10px}
+.g-player {max-width:850px;margin:auto}
+.g-steps {list-style:none;display:flex;flex-wrap:wrap;padding:0;margin:0;gap:6px}
+.g-steps li {flex:1;text-align:center;padding:9px 5px;border-radius:10px;background:var(--raised);color:var(--muted);font-size:.88rem;font-weight:700}
+.g-steps [aria-current] {background:var(--button);color:var(--button-text)}
+.g-player .panel {gap:18px}
+.g-story,.g-options {display:flex;align-items:center;gap:10px}
+.g-options {flex-wrap:wrap}
+.g-story {padding-bottom:16px;border-bottom:1px solid var(--line)}
+.g-story>span {font-size:clamp(2rem,5vw,3.8rem);padding:6px;background:var(--panel);border-radius:18px}
+.g-story h3 {font-size:clamp(1.25rem,3vw,1.85rem);margin-bottom:5px}
+.g-story p {color:var(--muted)}
+.g-demo {background:var(--bg);padding:18px;border-radius:16px;border:1px dashed var(--accent)}
+.g-demo .g-options {margin:14px 0}
+.g-line {font:700 clamp(1.3rem,3vw,2rem)/1.55 var(--display)}
+.g-line mark {color:var(--accent);background:var(--raised);padding:0 6px;border-radius:6px}
+.g-options button {box-shadow:0 3px 0 var(--line)}
+.g-options button:active {transform:translateY(2px)}
+
 .learn-stack {
   display: grid;
   gap: 16px;

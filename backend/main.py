@@ -233,6 +233,7 @@ def frontend(asset: str):
     }
     if asset in redirects:
         return RedirectResponse(redirects[asset], status_code=302, headers={"Cache-Control": "no-cache"})
-    if asset not in {"index.html", "style.css", "app.js", "analysis.js", "learn.css", "learn-data.js", "learn.js"}:
+    if asset not in {"index.html", "style.css", "app.js", "analysis.js", "learn.css", "learn-data.js", "learn.js",
+                     "grammar-data.js", "grammar.js", "ielts-data.js", "ielts.js"}:
         raise HTTPException(404, "Not found.")
     return FileResponse(ROOT / asset, headers={"Cache-Control": "no-cache"})

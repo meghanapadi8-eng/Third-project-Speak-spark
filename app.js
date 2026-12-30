@@ -1455,9 +1455,24 @@
     targets: ['targets'],
     history: ['history']
   };
+  const sidebar = $('sidebar');
+  const compact = matchMedia('(max-width: 959px)');
+  function layoutMenu() {
+    if (compact.matches) sidebar.setAttribute('popover', 'auto');
+    else sidebar.removeAttribute('popover');
+  }
+  layoutMenu();
+  compact.addEventListener('change', layoutMenu);
+  sidebar.addEventListener('click', event => {
+    if (event.target.closest('a') && sidebar.matches(':popover-open')) {
+      sidebar.hidePopover();
+      $('main').focus({preventScroll: true});
+    }
+  });
   let activeView = null;
   const viewFromHash = rawHash => {
     const hash = rawHash || '#home';
+    if (hash === '#main' && activeView) return activeView;
     if (hash.startsWith('#learn')) return 'learn';
     const target = $(hash.slice(1));
     const section = target?.closest('main > section');
@@ -1475,13 +1490,16 @@
     for (const section of all('main > section')) {
       section.hidden = !visible.has(section.id);
     }
-    for (const link of all('nav a')) {
+    if (view === 'learn') $('learn-menu').open = true;
+    $('learn-menu').classList.toggle('current', view === 'learn');
+    for (const link of all('nav > a')) {
       const active = link.hash === '#' + view;
       link.classList.toggle('active', active);
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    if (view !== activeView) {
+    if (view !== 'learn') document.title = 'SpeakSpark - ' + view[0].toUpperCase() + view.slice(1);
+    if (view !== activeView || view === 'learn') {
       activeView = view;
       if (view === 'progress') UIController.dashboard();
       if (['#home', '#learn', '#practice', '#progress', '#targets', '#history'].includes(hash) || hash.startsWith('#learn-')) {

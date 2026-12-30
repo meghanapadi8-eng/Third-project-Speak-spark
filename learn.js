@@ -16,7 +16,9 @@
     {id: 'today', label: 'Today', hash: '#learn-today'},
     {id: 'words', label: 'Words', hash: '#learn-words'},
     {id: 'sentences', label: 'Sentences', hash: '#learn-sentences'},
-    {id: 'idioms', label: 'Idioms', hash: '#learn-idioms'}
+    {id: 'idioms', label: 'Idioms', hash: '#learn-idioms'},
+    {id: 'grammar', label: 'Grammar', hash: '#learn-grammar'},
+    {id: 'ielts', label: 'IELTS', hash: '#learn-ielts'}
   ];
 
   const core = globalThis.SpeakSparkCore || null;
@@ -595,6 +597,7 @@
     const hash = location.hash;
     const match = TABS.find(t => t.hash === hash);
     if (match) return match.id;
+    if (hash.startsWith('#learn')) return 'today';
     return null;
   }
 
@@ -603,7 +606,7 @@
     ui.tab = tabId;
     if (updateHash) {
       const targetHash = TABS.find(t => t.id === tabId).hash;
-      if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
+      if (location.hash !== targetHash) location.hash = targetHash;
     }
     render();
   }
@@ -616,7 +619,7 @@
   }
 
   function renderTabs(dayObj, goals) {
-    const tabBar = document.getElementById('learn-tablist');
+    const tabBar = document.getElementById('learn-links');
     if (!tabBar) return;
     const counts = {
       today: (dayObj.done ? '✓' : '•'),
@@ -624,18 +627,24 @@
       sentences: dayObj.sentences.length + '/' + goals.sentences,
       idioms: dayObj.idioms.length + '/' + goals.idioms
     };
-    tabBar.innerHTML = TABS.map(tab => {
-      const selected = ui.tab === tab.id;
-      return '<button type="button" role="tab" class="learn-tab"'
-        + ' id="learn-tab-' + tab.id + '"'
-        + ' aria-selected="' + selected + '"'
-        + ' aria-controls="learn-panel-' + tab.id + '"'
-        + ' tabindex="' + (selected ? '0' : '-1') + '"'
-        + ' data-tab="' + tab.id + '">'
-        + '<span>' + esc(tab.label) + '</span>'
-        + '<span class="learn-tab-count">' + esc(counts[tab.id]) + '</span>'
-        + '</button>';
-    }).join('');
+    if (!tabBar.children.length) {
+      tabBar.innerHTML = TABS.map(tab =>
+        '<a href="' + esc(tab.hash) + '">' + esc(tab.label) + '<span class="learn-tab-count"></span></a>'
+      ).join('');
+    }
+    for (const [index, tab] of TABS.entries()) {
+      const link = tabBar.children[index];
+      const selected = tab.id === ui.tab;
+      const count = link.querySelector('span');
+      count.hidden = counts[tab.id] == null;
+      count.textContent = counts[tab.id] ?? '';
+      link.classList.toggle('active', selected && !!tabFromHash());
+      if (selected && tabFromHash()) {
+        link.setAttribute('aria-current', 'page');
+        document.title = tab.label + ' - SpeakSpark Learn';
+      } else link.removeAttribute('aria-current');
+      if (selected) document.getElementById('learn-title').textContent = tab.label;
+    }
   }
 
   function renderToday(dayObj, goals) {
@@ -1292,7 +1301,7 @@
       const panel = document.getElementById('learn-panel-' + tab.id);
       if (!panel) continue;
       panel.hidden = ui.tab !== tab.id;
-      if (ui.tab === tab.id) panel.innerHTML = panels[tab.id];
+      if (!panel.hidden && panels[tab.id] != null) panel.innerHTML = panels[tab.id];
     }
   }
 
@@ -1300,21 +1309,6 @@
   function bindEvents() {
     const section = document.getElementById('learn');
     if (!section) return;
-
-    section.addEventListener('keydown', event => {
-      const tab = event.target.closest('[data-tab]');
-      if (!tab) return;
-      const idx = TABS.findIndex(t => t.id === tab.dataset.tab);
-      let nextIdx = idx;
-      if (event.key === 'ArrowRight') nextIdx = (idx + 1) % TABS.length;
-      else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + TABS.length) % TABS.length;
-      else if (event.key === 'Home') nextIdx = 0;
-      else if (event.key === 'End') nextIdx = TABS.length - 1;
-      else return;
-      event.preventDefault();
-      selectTab(TABS[nextIdx].id);
-      document.getElementById('learn-tab-' + TABS[nextIdx].id)?.focus();
-    });
 
     section.addEventListener('submit', event => {
       if (event.target.id === 'learn-goals-form') {
@@ -1360,13 +1354,9 @@
       if (!btn) return;
       const dayObj = ensureDay(ui.currentDay);
 
-      if (btn.dataset.tab) {
-        selectTab(btn.dataset.tab);
-        return;
-      }
       if (btn.dataset.goTab) {
         selectTab(btn.dataset.goTab);
-        document.getElementById('learn-tab-' + btn.dataset.goTab)?.focus();
+        document.getElementById('main').focus({preventScroll: true});
         return;
       }
       if (btn.dataset.speak) {
@@ -1732,9 +1722,13 @@
 
     window.addEventListener('hashchange', () => {
       const nextTab = tabFromHash();
-      if (nextTab && nextTab !== ui.tab) {
+      if (nextTab) {
         ui.tab = nextTab;
         render();
+      } else {
+        const current = document.querySelector('#learn-links [aria-current]');
+        current?.removeAttribute('aria-current');
+        current?.classList.remove('active');
       }
     });
 

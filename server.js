@@ -35,7 +35,11 @@ const pages = new Map([
   ['/analysis.js', ['analysis.js', 'text/javascript']],
   ['/learn.css', ['learn.css', 'text/css']],
   ['/learn-data.js', ['learn-data.js', 'text/javascript']],
-  ['/learn.js', ['learn.js', 'text/javascript']]
+  ['/learn.js', ['learn.js', 'text/javascript']],
+  ['/grammar-data.js', ['grammar-data.js', 'text/javascript']],
+  ['/grammar.js', ['grammar.js', 'text/javascript']],
+  ['/ielts-data.js', ['ielts-data.js', 'text/javascript']],
+  ['/ielts.js', ['ielts.js', 'text/javascript']]
 ]);
 const pageRedirects = new Map([
   ['/home', '/#home'],
